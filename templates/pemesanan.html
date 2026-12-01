@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Pemesanan - LensBook{% endblock %}
+
+{% block content %}
+
+<section class="booking-page">
+
+    <div class="section-heading">
+        <p class="subtitle">BOOK YOUR SESSION</p>
+        <h1>Form Pemesanan Fotografi</h1>
+
+        <p>
+            Lengkapi informasi berikut untuk memesan
+            jadwal sesi fotografi Anda.
+        </p>
+    </div>
+
+    <form action="{{ url_for('pemesanan') }}"
+          method="POST"
+          class="booking-form">
+
+        <div class="form-grid">
+
+            <!-- NAMA -->
+            <div class="form-group">
+                <label for="nama">Nama Lengkap *</label>
+
+                <input
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    placeholder="Masukkan nama lengkap"
+                    required>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="form-group">
+                <label for="email">Email *</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="nama@email.com"
+                    required>
+            </div>
+
+            <!-- TELEPON -->
+            <div class="form-group">
+                <label for="telepon">Nomor Telepon *</label>
+
+                <input
+                    type="tel"
+                    id="telepon"
+                    name="telepon"
+                    placeholder="08xxxxxxxxxx"
+                    required>
+            </div>
+
+            <!-- JENIS FOTO -->
+            <div class="form-group">
+                <label for="jenis_foto">Jenis Fotografi *</label>
+
+                <select id="jenis_foto" name="jenis_foto" required>
+                    <option value="">Pilih jenis fotografi</option>
+                    <option value="Prewedding">Prewedding</option>
+                    <option value="Wisuda">Wisuda</option>
+                    <option value="Keluarga">Keluarga</option>
+                    <option value="Produk">Produk</option>
+                    <option value="Event">Event</option>
+                    <option value="Personal">Personal / Portrait</option>
+                </select>
+            </div>
+
+            <!-- PAKET -->
+            <div class="form-group">
+                <label for="paket">Paket Fotografi *</label>
+
+                <select id="paket" name="paket" required>
+                    <option value="">Pilih paket</option>
+                    <option value="Basic">Basic - Rp350.000</option>
+                    <option value="Standard">Standard - Rp650.000</option>
+                    <option value="Premium">Premium - Rp1.000.000</option>
+                </select>
+            </div>
+
+            <!-- TANGGAL -->
+            <div class="form-group">
+                <label for="tanggal">Tanggal Pemotretan *</label>
+
+                <input
+                    type="date"
+                    id="tanggal"
+                    name="tanggal"
+                    min="{{ today }}"
+                    required>
+            </div>
+
+            <!-- JAM -->
+            <div class="form-group">
+                <label for="jam">Jam Pemotretan *</label>
+
+                <input
+                    type="time"
+                    id="jam"
+                    name="jam"
+                    required>
+            </div>
+
+            <!-- LOKASI -->
+            <div class="form-group">
+                <label for="lokasi">Lokasi Pemotretan *</label>
+
+                <input
+                    type="text"
+                    id="lokasi"
+                    name="lokasi"
+                    placeholder="Masukkan lokasi pemotretan"
+                    required>
+            </div>
+
+            <!-- CATATAN -->
+            <div class="form-group full-width">
+                <label for="catatan">Catatan Tambahan</label>
+
+                <textarea
+                    id="catatan"
+                    name="catatan"
+                    rows="5"
+                    placeholder="Tuliskan tema atau permintaan khusus Anda..."></textarea>
+            </div>
+
+        </div>
+
+        <p class="form-note">
+            * Wajib diisi. Pemesanan akan menunggu konfirmasi admin.
+        </p>
+
+        <button type="submit" class="btn submit-btn">
+            Kirim Pemesanan
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Detail Pemesanan - LensBook{% endblock %}
+
+{% block content %}
+<section class="detail-page">
+    <div class="section-heading">
+        <p class="subtitle">INFORMASI PEMESANAN</p>
+        <h1>Detail Pemesanan</h1>
+        <p>Informasi lengkap pelanggan dan jadwal fotografi.</p>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-header">
+            <h2>Data Pelanggan</h2>
+            <span class="status-badge">{{ booking.status }}</span>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <span>Nama Lengkap</span>
+                <strong>{{ booking.nama }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Email</span>
+                <strong>{{ booking.email }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Nomor Telepon</span>
+                <strong>{{ booking.telepon }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Jenis Fotografi</span>
+                <strong>{{ booking.jenis_foto }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Paket Fotografi</span>
+                <strong>{{ booking.paket }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Tanggal Pemotretan</span>
+                <strong>{{ booking.tanggal }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Jam Pemotretan</span>
+                <strong>{{ booking.jam }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Lokasi Pemotretan</span>
+                <strong>{{ booking.lokasi }}</strong>
+            </div>
+
+            <div class="detail-item full-width">
+                <span>Catatan Pelanggan</span>
+                <strong>{{ booking.catatan or 'Tidak ada catatan.' }}</strong>
+            </div>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="btn">
+            Kembali ke Dashboard
+        </a>
+    </div>
+</section>
+{% endblock %}

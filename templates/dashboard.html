@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin - LensBook{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="section-heading">
+        <p class="subtitle">PANEL ADMIN</p>
+        <h1>Dashboard Pemesanan</h1>
+        <p>Kelola semua pemesanan fotografi di LensBook.</p>
+    </div>
+
+    <div class="dashboard-actions">
+        <h2>Daftar Pemesanan</h2>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline">
+            Logout
+        </a>
+    </div>
+
+    {% if bookings %}
+    <div class="table-container">
+        <table class="booking-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Jenis Foto</th>
+                    <th>Paket</th>
+                    <th>Tanggal</th>
+                    <th>Jam</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ b.nama }}</td>
+                    <td>{{ b.jenis_foto }}</td>
+                    <td>{{ b.paket }}</td>
+                    <td>{{ b.tanggal }}</td>
+                    <td>{{ b.jam }}</td>
+                    <td>
+                        <span class="status-badge">
+                            {{ b.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('detail_pemesanan', booking_id=b.id) }}"
+                           class="btn btn-small">
+                            Detail
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('ubah_status', booking_id=b.id) }}"
+                              class="status-form">
+                            <select name="status">
+                                {% for status in ['Menunggu', 'Dikonfirmasi', 'Ditolak', 'Selesai'] %}
+                                <option value="{{ status }}"
+                                    {% if b.status == status %}selected{% endif %}>
+                                    {{ status }}
+                                </option>
+                                {% endfor %}
+                            </select>
+
+                            <button type="submit" class="btn btn-small">
+                                Simpan
+                            </button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('hapus_pemesanan', booking_id=b.id) }}"
+                              onsubmit="return confirm('Yakin ingin menghapus pemesanan ini?');">
+                            <button type="submit" class="btn btn-danger btn-small">
+                                Hapus
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+        <h3>Belum Ada Pemesanan</h3>
+        <p>Pemesanan pelanggan akan muncul di halaman ini.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
