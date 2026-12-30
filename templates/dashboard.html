@@ -1,94 +1,135 @@
-{% extends "base.html" %}
-
-{% block title %}Dashboard Admin - LensBook{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Dashboard Admin - LensBook{% endblock
+%} {% block content %}
 <section class="dashboard-page">
-    <div class="section-heading">
-        <p class="subtitle">PANEL ADMIN</p>
-        <h1>Dashboard Pemesanan</h1>
-        <p>Kelola semua pemesanan fotografi di LensBook.</p>
+  <div class="section-heading">
+    <p class="subtitle">PANEL ADMIN</p>
+    <h1>Dashboard Pemesanan</h1>
+    <p>Kelola semua pemesanan fotografi di LensBook.</p>
+  </div>
+
+  <div class="dashboard-actions">
+    <h2>Daftar Pemesanan</h2>
+
+    <div class="dashboard-buttons">
+      <a href="{{ url_for('export_excel') }}" class="btn btn-primary">
+        Export Excel
+      </a>
+
+      <a href="{{ url_for('logout') }}" class="btn btn-outline"> Logout </a>
+    </div>
+  </div>
+
+  <div class="report-summary">
+    <div class="summary-card">
+      <h3>Total Pemesanan</h3>
+      <p>{{ total_pemesanan }}</p>
     </div>
 
-    <div class="dashboard-actions">
-        <h2>Daftar Pemesanan</h2>
-        <a href="{{ url_for('logout') }}" class="btn btn-outline">
-            Logout
-        </a>
+    <div class="summary-card">
+      <h3>Menunggu</h3>
+      <p>{{ menunggu }}</p>
     </div>
 
-    {% if bookings %}
-    <div class="table-container">
-        <table class="booking-table">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Nama</th>
-                    <th>Jenis Foto</th>
-                    <th>Paket</th>
-                    <th>Tanggal</th>
-                    <th>Jam</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
+    <div class="summary-card">
+      <h3>Dikonfirmasi</h3>
+      <p>{{ dikonfirmasi }}</p>
+    </div>
 
-            <tbody>
-                {% for b in bookings %}
-                <tr>
-                    <td>{{ loop.index }}</td>
-                    <td>{{ b.nama }}</td>
-                    <td>{{ b.jenis_foto }}</td>
-                    <td>{{ b.paket }}</td>
-                    <td>{{ b.tanggal }}</td>
-                    <td>{{ b.jam }}</td>
-                    <td>
-                        <span class="status-badge">
-                            {{ b.status }}
-                        </span>
-                    </td>
-                    <td>
-                        <a href="{{ url_for('detail_pemesanan', booking_id=b.id) }}"
-                           class="btn btn-small">
-                            Detail
-                        </a>
+    <div class="summary-card">
+      <h3>Ditolak</h3>
+      <p>{{ ditolak }}</p>
+    </div>
 
-                        <form method="POST"
-                              action="{{ url_for('ubah_status', booking_id=b.id) }}"
-                              class="status-form">
-                            <select name="status">
-                                {% for status in ['Menunggu', 'Dikonfirmasi', 'Ditolak', 'Selesai'] %}
-                                <option value="{{ status }}"
-                                    {% if b.status == status %}selected{% endif %}>
-                                    {{ status }}
-                                </option>
-                                {% endfor %}
-                            </select>
+    <div class="summary-card">
+      <h3>Selesai</h3>
+      <p>{{ selesai }}</p>
+    </div>
 
-                            <button type="submit" class="btn btn-small">
-                                Simpan
-                            </button>
-                        </form>
+    <div class="summary-card">
+      <h3>Estimasi Pendapatan</h3>
+      <p>Rp {{ "{:,.0f}".format(total_pendapatan).replace(",", ".") }}</p>
+    </div>
+  </div>
 
-                        <form method="POST"
-                              action="{{ url_for('hapus_pemesanan', booking_id=b.id) }}"
-                              onsubmit="return confirm('Yakin ingin menghapus pemesanan ini?');">
-                            <button type="submit" class="btn btn-danger btn-small">
-                                Hapus
-                            </button>
-                        </form>
-                    </td>
-                </tr>
+  {% if bookings %}
+  <div class="table-container">
+    <table class="booking-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Jenis Foto</th>
+          <th>Paket</th>
+          <th>Tanggal</th>
+          <th>Jam</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ b.nama }}</td>
+          <td>{{ b.jenis_foto }}</td>
+          <td>{{ b.paket }}</td>
+          <td>{{ b.tanggal }}</td>
+          <td>{{ b.jam }}</td>
+          <td>
+            <span class="status-badge status-{{ b.status|lower }}">
+              {{ b.status }}
+            </span>
+          </td>
+          <td>
+            <a
+              href="{{ url_for('detail_pemesanan', booking_id=b.id) }}"
+              class="btn btn-small"
+            >
+              Detail
+            </a>
+
+            <form
+              method="POST"
+              action="{{ url_for('ubah_status', booking_id=b.id) }}"
+              class="status-form"
+            >
+              <select name="status">
+                {% for status in ['Menunggu', 'Dikonfirmasi', 'Ditolak',
+                'Selesai'] %}
+                <option value="{{ status }}" {% if b.status == status %}selected{% endif %}>
+    {{ status }}
+</option>
+                >
+                  {{ status }}
+                </option>
                 {% endfor %}
-            </tbody>
-        </table>
-    </div>
+              </select>
 
-    {% else %}
-    <div class="empty-state">
-        <h3>Belum Ada Pemesanan</h3>
-        <p>Pemesanan pelanggan akan muncul di halaman ini.</p>
-    </div>
-    {% endif %}
+              <button type="submit" class="btn btn-small">Simpan</button>
+            </form>
+
+            <form
+              method="POST"
+              action="{{ url_for('hapus_pemesanan', booking_id=b.id) }}"
+              onsubmit="return confirm('Yakin ingin menghapus pemesanan ini?');"
+            >
+              <button type="submit" class="btn btn-danger btn-small">
+                Hapus
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% else %}
+  <div class="empty-state">
+    <h3>Belum Ada Pemesanan</h3>
+    <p>Pemesanan pelanggan akan muncul di halaman ini.</p>
+  </div>
+  {% endif %}
 </section>
 {% endblock %}

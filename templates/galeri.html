@@ -1,0 +1,79 @@
+{% extends "base.html" %} {% block title %}Galeri - LensBook{% endblock %} {%
+block content %}
+
+<section class="gallery-page">
+  <div class="gallery-heading">
+    <p class="home-eyebrow">OUR PORTFOLIO</p>
+    <h1>Captured Moments.</h1>
+    <p>Setiap foto menyimpan cerita dan kenangan yang tidak terlupakan.</p>
+  </div>
+
+
+<div class="gallery-grid">
+
+    <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/prewedding.webp') }}"
+             alt="Fotografi prewedding"
+             onclick="openLightbox(this)">
+        <div class="gallery-overlay">
+            <span>PREWEDDING</span>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/wisuda.webp') }}"
+             alt="Fotografi wisuda"
+             onclick="openLightbox(this)">
+        <div class="gallery-overlay">
+            <span>WISUDA</span>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/keluarga.webp') }}"
+             alt="Fotografi keluarga"
+             onclick="openLightbox(this)">
+        <div class="gallery-overlay">
+            <span>KELUARGA</span>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/personal.webp') }}"
+             alt="Fotografi personal"
+             onclick="openLightbox(this)">
+        <div class="gallery-overlay">
+            <span>PERSONAL</span>
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- LIGHTBOX -->
+<div id="gallery-lightbox" class="gallery-lightbox"
+     onclick="closeLightbox()">
+
+    <span class="lightbox-close">&times;</span>
+
+    <img id="lightbox-image" src="" alt="Foto galeri">
+
+</div>
+
+<script>
+function openLightbox(image) {
+    const lightbox = document.getElementById("gallery-lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+
+    lightboxImage.src = image.src;
+    lightbox.style.display = "flex";
+}
+
+function closeLightbox() {
+    document.getElementById("gallery-lightbox").style.display = "none";
+}
+</script>
+
+{% endblock %}

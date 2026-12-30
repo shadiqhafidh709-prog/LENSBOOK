@@ -4,138 +4,121 @@
 
 {% block content %}
 
-<!-- HERO SECTION -->
-<section class="hero">
-
-    <div class="hero-text">
-        <p class="subtitle">CAPTURE YOUR MOMENTS</p>
+<!-- HERO -->
+<section class="home-hero">
+    <div class="home-hero-content">
+        <p class="home-eyebrow">LENSBOOK PHOTOGRAPHY STUDIO</p>
 
         <h1>
-            Abadikan Momen
-            <span>Berharga Anda.</span>
+            Every Moment<br>
+            <span>Deserves to be Remembered.</span>
         </h1>
 
-        <p class="description">
-            Temukan fotografer terbaik untuk mengabadikan
-            setiap momen spesial dalam hidup Anda.
-            Pesan jadwal fotografi dengan mudah melalui LensBook.
+        <p class="home-description">
+            Bukan sekadar foto, tetapi cerita dan kenangan
+            yang akan selalu hidup sepanjang waktu.
+            Abadikan momen spesial bersama LensBook.
         </p>
 
-        <a href="{{ url_for('pemesanan') }}" class="btn">
-            Pesan Sekarang
-        </a>
+        <div class="home-hero-buttons">
+            <a href="{{ url_for('pemesanan') }}" class="btn">
+                Booking Sekarang →
+            </a>
+        </div>
+
+        <div class="home-note">
+            <span>✦</span> Capture your beautiful moments
+        </div>
     </div>
 
-    <div class="hero-image">
+    <div class="home-hero-photo">
         <img
-            src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900"
-            alt="Kamera fotografi">
+            src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200"
+            alt="Kamera profesional LensBook">
+        <div class="home-photo-caption">
+            <span>01 / 04</span>
+            <p>Stories worth remembering.</p>
+        </div>
     </div>
-
 </section>
 
-
-<!-- LAYANAN -->
-<section class="services">
-
-    <div class="section-heading">
-        <p class="subtitle">LAYANAN KAMI</p>
-        <h2>Jenis Fotografi</h2>
-    </div>
-
-    <div class="service-grid">
-
-        <div class="service-card">
-            <div class="service-icon">💍</div>
-            <h3>Prewedding</h3>
-            <p>Abadikan momen romantis sebelum pernikahan.</p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">🎓</div>
-            <h3>Wisuda</h3>
-            <p>Dokumentasikan hari kelulusan yang berharga.</p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">👨‍👩‍👧</div>
-            <h3>Keluarga</h3>
-            <p>Simpan kenangan indah bersama keluarga.</p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">📸</div>
-            <h3>Personal</h3>
-            <p>Sesi foto pribadi dengan konsep menarik.</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- PAKET FOTOGRAFI -->
-<section class="packages">
-
-    <div class="section-heading">
-        <p class="subtitle">PILIHAN PAKET</p>
-        <h2>Paket Fotografi</h2>
-    </div>
-
-    <div class="package-grid">
-
-        <div class="package-card">
-            <h3>Basic</h3>
-            <h2>Rp350.000</h2>
-            <p>Durasi 1 jam</p>
-            <p>10 foto hasil edit</p>
-
-            <a href="{{ url_for('pemesanan') }}" class="btn">
-                Pilih Paket
-            </a>
-        </div>
-
-        <div class="package-card featured">
-            <span class="popular">POPULER</span>
-            <h3>Standard</h3>
-            <h2>Rp650.000</h2>
-            <p>Durasi 2 jam</p>
-            <p>20 foto hasil edit</p>
-
-            <a href="{{ url_for('pemesanan') }}" class="btn">
-                Pilih Paket
-            </a>
-        </div>
-
-        <div class="package-card">
-            <h3>Premium</h3>
-            <h2>Rp1.000.000</h2>
-            <p>Durasi 3 jam</p>
-            <p>35 foto hasil edit</p>
-
-            <a href="{{ url_for('pemesanan') }}" class="btn">
-                Pilih Paket
-            </a>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- CALL TO ACTION -->
-<section class="cta">
-
-    <h2>Siap Mengabadikan Momen Anda?</h2>
-
+<!-- INTRO -->
+<section class="home-intro">
+    <p class="home-eyebrow">MORE THAN JUST PHOTOGRAPHY</p>
+    <h2>
+        Mengabadikan cerita,<br>
+        menciptakan kenangan.
+    </h2>
     <p>
-        Pilih jadwal dan paket fotografi favorit Anda sekarang.
+        Setiap momen memiliki cerita tersendiri.
+        Kami hadir untuk menangkap keindahan
+        dalam setiap detiknya.
     </p>
+</section>
 
+<!-- SERVICES -->
+<section class="home-services">
+    <div class="home-section-heading">
+        <div>
+            <p class="home-eyebrow">WHAT WE CAPTURE</p>
+            <h2>Temukan Momen Anda.</h2>
+        </div>
+        <p>Berbagai layanan fotografi untuk setiap cerita kehidupan.</p>
+    </div>
+
+    <div class="home-service-grid">
+
+        <div class="home-service-card">
+            <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700"
+                 alt="Fotografi prewedding">
+            <div class="home-service-info">
+                <span>01</span>
+                <h3>Prewedding</h3>
+                <p>Cerita cinta dalam setiap bingkai.</p>
+            </div>
+        </div>
+
+        <div class="home-service-card">
+            <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=700"
+     alt="Fotografi wisuda">
+            <div class="home-service-info">
+                <span>02</span>
+                <h3>Wisuda</h3>
+                <p>Rayakan pencapaian terbaik Anda.</p>
+            </div>
+        </div>
+
+        <div class="home-service-card">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700"
+                 alt="Fotografi keluarga">
+            <div class="home-service-info">
+                <span>03</span>
+                <h3>Keluarga</h3>
+                <p>Kenangan hangat bersama orang tercinta.</p>
+            </div>
+        </div>
+
+        <div class="home-service-card">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700"
+                 alt="Fotografi personal">
+            <div class="home-service-info">
+                <span>04</span>
+                <h3>Personal</h3>
+                <p>Tunjukkan karakter terbaik Anda.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="home-cta">
+    <p class="home-eyebrow">YOUR STORY STARTS HERE</p>
+    <h2>Let's Make Memories<br>That Last Forever.</h2>
+    <p>Momen indah Anda layak untuk diabadikan.</p>
     <a href="{{ url_for('pemesanan') }}" class="btn">
-        Mulai Pemesanan
+        Mulai Pemesanan →
     </a>
-
 </section>
 
 {% endblock %}

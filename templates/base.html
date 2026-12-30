@@ -1,63 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>{% block title %}LensBook - Fotografer{% endblock %}</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-<body>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
 
-    <!-- NAVBAR -->
+  <body>
     <header class="navbar">
-        <div class="container nav-content">
+      <div class="container nav-content">
+        <a href="{{ url_for('index') }}" class="logo">
+          Lens<span>Book.</span>
+          <small>PHOTOGRAPHY STUDIO</small>
+        </a>
 
-            <a href="{{ url_for('index') }}" class="logo">
-                Lens<span>Book</span>
-            </a>
+        <nav class="nav-menu">
+          <a href="{{ url_for('index') }}" class="nav-link"> Beranda </a>
 
-            <nav>
-                <a href="{{ url_for('index') }}">Beranda</a>
-                <a href="{{ url_for('pemesanan') }}">Pemesanan</a>
-                <a href="{{ url_for('login') }}">Admin</a>
-            </nav>
+          <a href="{{ url_for('about') }}" class="nav-link"> About </a>
 
-        </div>
+          <a href="{{ url_for('pricelist') }}" class="nav-link"> Pricelist </a>
+
+          <a href="{{ url_for('galeri') }}" class="nav-link"> Galeri </a>
+
+          <a href="{{ url_for('pemesanan') }}" class="nav-link"> Pemesanan </a>
+
+          <a href="{{ url_for('login') }}" class="nav-link nav-admin">
+            Admin
+          </a>
+        </nav>
+      </div>
     </header>
 
-    <!-- PESAN NOTIFIKASI -->
     <main class="container main-content">
-
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert {{ category }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-
-        {% block content %}
-        {% endblock %}
-
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %} {% block content %} {% endblock %}
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
-        <div class="container">
-            <p>
-                © 2026 LensBook.
-                Sistem Pemesanan Jadwal Fotografer.
-            </p>
-        </div>
+      <div class="container">
+        <p>© 2026 LensBook. All rights reserved. Photography Studio.</p>
+      </div>
     </footer>
 
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-
-</body>
+  </body>
 </html>

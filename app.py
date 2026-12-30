@@ -1,12 +1,15 @@
+from urllib.parse import quote
 import os
 import sqlite3
 from datetime import datetime, date
 from functools import wraps
 from contextlib import contextmanager
+from io import BytesIO
+from openpyxl import Workbook
 
 from flask import (
     Flask, render_template, request,
-    redirect, url_for, flash, session
+    redirect, url_for, flash, session, send_file
 )
 
 # ==================================
@@ -25,6 +28,7 @@ DATABASE = os.path.join(app.instance_path, "database.db")
 
 ADMIN_USERNAME = "admin"
 ADMIN_PASSWORD = "admin123"
+ADMIN_WHATSAPP = "628136101605"
 
 
 # ==================================
@@ -94,6 +98,29 @@ def admin_required(route):
 def index():
     return render_template("index.html")
 
+# ==================================
+# HALAMAN ABOUT
+# ==================================
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+# ==================================
+# HALAMAN PRICELIST
+# ==================================
+
+@app.route("/pricelist")
+def pricelist():
+    return render_template("pricelist.html")
+
+# ==================================
+# HALAMAN GALERI
+# ==================================
+
+@app.route("/galeri")
+def galeri():
+    return render_template("galeri.html")
 
 # ==================================
 # 6. HALAMAN PEMESANAN
@@ -160,9 +187,25 @@ def pemesanan():
                 catatan, "Menunggu",
                 datetime.now().isoformat(timespec="seconds")
             ))
+        pesan = (
+            f"Halo Admin LensBook, saya ingin memesan jasa fotografi.\n\n"
+            f"Nama: {nama}\n"
+            f"Email: {email}\n"
+            f"Telepon: {telepon}\n"
+            f"Jenis Foto: {jenis_foto}\n"
+            f"Paket: {paket}\n"
+            f"Tanggal: {tanggal}\n"
+            f"Jam: {jam}\n"
+            f"Lokasi: {lokasi}\n"
+            f"Catatan: {catatan or 'Tidak ada'}\n\n"
+            f"Mohon konfirmasi jadwal pemesanan saya. Terima kasih."
+        )
 
-        flash("Pemesanan berhasil dikirim!", "success")
-        return redirect(url_for("index"))
+        return redirect(
+            f"https://wa.me/{ADMIN_WHATSAPP}?text={quote(pesan)}"
+        )
+    
+
 
     return render_template(
         "pemesanan.html",
@@ -199,6 +242,7 @@ def login():
 # 8. DASHBOARD ADMIN
 # ==================================
 
+
 @app.route("/dashboard")
 @admin_required
 def dashboard():
@@ -209,10 +253,39 @@ def dashboard():
             ORDER BY tanggal DESC, jam DESC
         """).fetchall()
 
+    # Menghitung jumlah pesanan berdasarkan status
+    total_pemesanan = len(bookings)
+
+    menunggu = sum(1 for b in bookings if b["status"] == "Menunggu")
+    dikonfirmasi = sum(1 for b in bookings if b["status"] == "Dikonfirmasi")
+    ditolak = sum(1 for b in bookings if b["status"] == "Ditolak")
+    selesai = sum(1 for b in bookings if b["status"] == "Selesai")
+
+    # Harga setiap paket fotografi
+    harga_paket = {
+        "Basic": 350000,
+        "Standard": 650000,
+        "Premium": 1000000
+    }
+
+    # Menghitung estimasi pendapatan dari pesanan selesai
+    total_pendapatan = sum(
+        harga_paket.get(b["paket"], 0)
+        for b in bookings
+        if b["status"] == "Selesai"
+    )
+
     return render_template(
         "dashboard.html",
-        bookings=bookings
+        bookings=bookings,
+        total_pemesanan=total_pemesanan,
+        menunggu=menunggu,
+        dikonfirmasi=dikonfirmasi,
+        ditolak=ditolak,
+        selesai=selesai,
+        total_pendapatan=total_pendapatan
     )
+
 
 
 # ==================================
@@ -286,6 +359,78 @@ def hapus_pemesanan(booking_id):
     flash("Pemesanan berhasil dihapus.", "success")
     return redirect(url_for("dashboard"))
 
+# ==================================
+# 12. EXPORT LAPORAN EXCEL
+# ==================================
+
+@app.route("/export-excel")
+@admin_required
+def export_excel():
+
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Laporan Pemesanan"
+
+    # Judul kolom
+    headers = [
+        "No",
+        "Nama Pelanggan",
+        "Email",
+        "Telepon",
+        "Jenis Fotografi",
+        "Paket",
+        "Tanggal",
+        "Jam",
+        "Lokasi",
+        "Catatan",
+        "Status"
+    ]
+
+    sheet.append(headers)
+
+    # Mengambil data pemesanan
+    with get_db() as conn:
+        bookings = conn.execute("""
+            SELECT * FROM bookings
+            ORDER BY tanggal DESC, jam DESC
+        """).fetchall()
+
+    # Memasukkan data ke Excel
+    for nomor, booking in enumerate(bookings, start=1):
+        sheet.append([
+            nomor,
+            booking["nama"],
+            booking["email"],
+            booking["telepon"],
+            booking["jenis_foto"],
+            booking["paket"],
+            booking["tanggal"],
+            booking["jam"],
+            booking["lokasi"],
+            booking["catatan"],
+            booking["status"]
+        ])
+
+    # Mengatur lebar kolom
+    for column in sheet.columns:
+        max_length = max(
+            len(str(cell.value or "")) for cell in column
+        )
+        sheet.column_dimensions[
+            column[0].column_letter
+        ].width = max_length + 4
+
+    # Menyiapkan file Excel
+    output = BytesIO()
+    workbook.save(output)
+    output.seek(0)
+
+    return send_file(
+        output,
+        as_attachment=True,
+        download_name="Laporan_Pemesanan_LensBook.xlsx",
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
 
 # ==================================
 # 12. LOGOUT ADMIN

@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Pricelist - LensBook{% endblock %}
+
+{% block content %}
+
+<!-- PRICELIST -->
+<section class="home-packages">
+
+    <div class="home-section-heading centered">
+        <p class="home-eyebrow">INVEST IN YOUR MEMORIES</p>
+        <h2>Pilihan Paket Fotografi</h2>
+        <p>Pilih pengalaman fotografi yang sesuai dengan kebutuhan Anda.</p>
+    </div>
+
+    <div class="home-package-grid">
+
+        <div class="home-package-card">
+            <p class="home-package-label">01 / ESSENTIAL</p>
+            <h3>Basic</h3>
+            <h2>Rp350.000</h2>
+            <div class="home-package-line"></div>
+            <p>Durasi 1 jam</p>
+            <p>10 foto hasil edit</p>
+            <a href="{{ url_for('pemesanan') }}" class="home-package-button">
+                Pilih Paket →
+            </a>
+        </div>
+
+        <div class="home-package-card">
+            <p class="home-package-label">02 / SIGNATURE</p>
+            <h3>Standard</h3>
+            <h2>Rp650.000</h2>
+            <div class="home-package-line"></div>
+            <p>Durasi 2 jam</p>
+            <p>20 foto hasil edit</p>
+            <a href="{{ url_for('pemesanan') }}" class="home-package-button">
+                Pilih Paket →
+            </a>
+        </div>
+
+        <div class="home-package-card">
+            <p class="home-package-label">03 / EXCLUSIVE</p>
+            <h3>Premium</h3>
+            <h2>Rp1.000.000</h2>
+            <div class="home-package-line"></div>
+            <p>Durasi 3 jam</p>
+            <p>35 foto hasil edit</p>
+            <a href="{{ url_for('pemesanan') }}" class="home-package-button">
+                Pilih Paket →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
